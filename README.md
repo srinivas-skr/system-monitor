@@ -2,12 +2,22 @@
 
 A lightweight, containerized monitoring service that tracks system health and application logs in real-time.
 
+## � Screenshots
+
+### Live Monitoring
+![Monitor Running](screenshots/monitor_running.png)
+
+### Metrics Dashboard
+![Metrics Chart](screenshots/metrics_chart.png)
+
 ## 📋 Features
 
 - **System Metrics Monitoring**: Tracks CPU, RAM, and Disk usage every 5 seconds
 - **Log File Parsing**: Scans application logs to detect ERROR messages
 - **Alert System**: Triggers alerts when metrics exceed configurable thresholds
 - **CSV Reporting**: Saves all metrics to CSV for historical analysis
+- **Visual Charts**: Generates trend graphs using matplotlib
+- **Log Simulator**: Generates realistic logs for demo purposes
 - **Docker Support**: Fully containerized for easy deployment
 
 ## 🛠️ Tech Stack
@@ -16,6 +26,7 @@ A lightweight, containerized monitoring service that tracks system health and ap
 |------------|---------|
 | Python 3.9 | Core programming language |
 | psutil | System metrics (CPU/RAM/Disk) |
+| matplotlib | Visual charts and graphs |
 | Docker | Containerization |
 
 ## 📁 Project Structure
@@ -23,6 +34,8 @@ A lightweight, containerized monitoring service that tracks system health and ap
 ```
 system-monitor/
 ├── monitor.py          # Main monitoring script
+├── generate_chart.py   # Chart generator (matplotlib)
+├── generate_logs.py    # Log simulator for demos
 ├── sample_app.log      # Sample log file for testing
 ├── Dockerfile          # Docker configuration
 ├── requirements.txt    # Python dependencies
@@ -51,6 +64,12 @@ pip install -r requirements.txt
 
 # Run the monitor
 python monitor.py
+
+# Generate charts (after collecting data)
+python generate_chart.py
+
+# Simulate log generation (for demo)
+python generate_logs.py
 ```
 
 ### Option 2: Run with Docker
